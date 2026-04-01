@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+    --background: 0.12 0.022 255;
+    --foreground: 0.96 0.005 250;
+    --card: 0.16 0.028 255;
+    --card-foreground: 0.96 0.005 250;
+    --popover: 0.16 0.028 255;
+    --popover-foreground: 0.96 0.005 250;
+    --primary: 0.72 0.18 200;
+    --primary-foreground: 0.05 0.01 200;
+    --secondary: 0.2 0.03 255;
+    --secondary-foreground: 0.96 0.005 250;
+    --muted: 0.2 0.03 255;
+    --muted-foreground: 0.6 0.04 250;
+    --accent: 0.78 0.15 65;
+    --accent-foreground: 0.1 0.02 65;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.72 0.18 200;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.16 0.028 255;
+    --sidebar-foreground: 0.96 0.005 250;
+    --sidebar-primary: 0.72 0.18 200;
+    --sidebar-primary-foreground: 0.05 0.01 200;
+    --sidebar-accent: 0.2 0.03 255;
+    --sidebar-accent-foreground: 0.96 0.005 250;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.72 0.18 200;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    background-color: #0b0f1e;
+    color: #f1f5f9;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .sp-card {
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+  }
+  .sp-card-inner {
+    background-color: #0d1526;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    animation: pulse-green 2s infinite;
+    display: inline-block;
+  }
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+  .glass-nav {
+    background: rgba(11, 15, 30, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .cyan-glow {
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  }
+  .amber-glow {
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+  }
+}
+
+@keyframes pulse-green {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+.animate-fadeUp {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
